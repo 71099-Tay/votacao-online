@@ -1,0 +1,16 @@
+import sqlite3
+
+conn = sqlite3.connect("votos.db")
+cur = conn.cursor()
+
+cur.execute("""
+CREATE TABLE IF NOT EXISTS votos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    candidato TEXT
+)
+""")
+
+conn.commit()
+conn.close()
+
+print("Banco criado com sucesso!")
