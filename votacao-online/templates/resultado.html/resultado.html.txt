@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Resultado</title>
+</head>
+<body>
+    <h2>Resultado Parcial</h2>
+
+    <ul>
+        {% for candidato, total in dados %}
+            <li>{{ candidato }} - {{ total }} votos</li>
+        {% endfor %}
+    </ul>
+
+    <a href="/">Voltar</a>
+</body>
+</html>

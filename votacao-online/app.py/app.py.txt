@@ -1,0 +1,37 @@
+from flask import Flask, render_template, request, redirect, url_for
+import sqlite3
+
+app = Flask(__name__)
+
+def get_db():
+    conn = sqlite3.connect("votos.db")
+    return conn
+
+@app.route("/", methods=["GET", "POST"])
+def votar():
+    if request.method == "POST":
+        candidato = request.form["candidato"]
+
+        conn = get_db()
+        cur = conn.cursor()
+        cur.execute("INSERT INTO votos (candidato) VALUES (?)", (candidato,))
+        conn.commit()
+        conn.close()
+
+        return redirect(url_for("resultado"))
+
+    return render_template("index.html")
+
+@app.route("/resultado")
+def resultado():
+    conn = get_db()
+    cur = conn.cursor()
+
+    cur.execute("SELECT candidato, COUNT(*) FROM votos GROUP BY candidato")
+    dados = cur.fetchall()
+
+    conn.close()
+    return render_template("resultado.html", dados=dados)
+
+if __name__ == "__main__":
+    app.run(debug=True)
